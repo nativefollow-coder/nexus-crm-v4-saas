@@ -1,0 +1,264 @@
+/* ================================================================
+   NEXUS CRM v4 — themes.css
+   CSS Custom Properties + Color Themes + Visual Themes
+   ================================================================ */
+
+/* ── Base Variables ─────────────────────────────────────────── */
+:root {
+  /* Accent palette (default: Nebula Purple) */
+  --accent:        #7c3aed;
+  --accent-2:      #4f46e5;
+  --accent-soft:   rgba(124,58,237,0.15);
+  --accent-glow:   rgba(124,58,237,0.5);
+  --accent-text:   #c4b5fd;
+  --accent-dot:    #a78bfa;
+  --accent-dim:    rgba(124,58,237,0.08);
+  --accent-border: rgba(124,58,237,0.3);
+
+  /* Spatial background */
+  --void:     #03010a;
+  --deep:     #080520;
+  --nebula-1: rgba(124,58,237,0.14);
+  --nebula-2: rgba(37,99,235,0.11);
+  --nebula-3: rgba(219,39,119,0.09);
+  --nebula-4: rgba(6,182,212,0.05);
+
+  /* Text hierarchy */
+  --text-bright: #f1f5f9;
+  --text-mid:    #cbd5e1;
+  --text-dim:    #64748b;
+  --text-faint:  #334155;
+
+  /* Glass surfaces */
+  --glass-bg:       rgba(255,255,255,0.035);
+  --glass-bg-2:     rgba(255,255,255,0.06);
+  --glass-border:   rgba(255,255,255,0.07);
+  --glass-border-2: rgba(255,255,255,0.12);
+
+  /* Structural */
+  --sidebar-bg: rgba(5,3,20,0.96);
+  --header-bg:  rgba(5,3,18,0.75);
+
+  /* Status colors */
+  --s-new:      #3b82f6;
+  --s-progress: #f59e0b;
+  --s-waiting:  #8b5cf6;
+  --s-done:     #10b981;
+
+  /* Priority colors */
+  --p-low:  #22c55e;
+  --p-mid:  #f59e0b;
+  --p-high: #ef4444;
+
+  /* Misc */
+  --danger:       #ef4444;
+  --scroll-thumb: rgba(124,58,237,0.35);
+  --success:      #10b981;
+  --warning:      #f59e0b;
+
+  /* Layout customisation (controlled by settings) */
+  --transition-speed: 0.25s;
+  --card-padding:  13px 15px;
+  --card-radius:   12px;
+  --glow-intensity: 1;
+  --blur-intensity: 24px;
+}
+
+/* ── Color Themes ─────────────────────────────────────────── */
+[data-theme="blue"] {
+  --accent:        #2563eb;
+  --accent-2:      #1d4ed8;
+  --accent-soft:   rgba(37,99,235,0.15);
+  --accent-glow:   rgba(37,99,235,0.5);
+  --accent-text:   #93c5fd;
+  --accent-dot:    #60a5fa;
+  --accent-dim:    rgba(37,99,235,0.08);
+  --accent-border: rgba(37,99,235,0.3);
+  --nebula-1:      rgba(37,99,235,0.14);
+  --nebula-2:      rgba(6,182,212,0.11);
+  --nebula-3:      rgba(124,58,237,0.09);
+  --scroll-thumb:  rgba(37,99,235,0.35);
+}
+[data-theme="green"] {
+  --accent:        #059669;
+  --accent-2:      #047857;
+  --accent-soft:   rgba(5,150,105,0.15);
+  --accent-glow:   rgba(5,150,105,0.5);
+  --accent-text:   #6ee7b7;
+  --accent-dot:    #34d399;
+  --accent-dim:    rgba(5,150,105,0.08);
+  --accent-border: rgba(5,150,105,0.3);
+  --nebula-1:      rgba(5,150,105,0.14);
+  --nebula-2:      rgba(6,182,212,0.10);
+  --nebula-3:      rgba(37,99,235,0.08);
+  --scroll-thumb:  rgba(5,150,105,0.35);
+}
+[data-theme="red"] {
+  --accent:        #dc2626;
+  --accent-2:      #b91c1c;
+  --accent-soft:   rgba(220,38,38,0.15);
+  --accent-glow:   rgba(220,38,38,0.5);
+  --accent-text:   #fca5a5;
+  --accent-dot:    #f87171;
+  --accent-dim:    rgba(220,38,38,0.08);
+  --accent-border: rgba(220,38,38,0.3);
+  --nebula-1:      rgba(220,38,38,0.14);
+  --nebula-2:      rgba(219,39,119,0.10);
+  --nebula-3:      rgba(124,58,237,0.08);
+  --scroll-thumb:  rgba(220,38,38,0.35);
+}
+[data-theme="orange"] {
+  --accent:        #ea580c;
+  --accent-2:      #c2410c;
+  --accent-soft:   rgba(234,88,12,0.15);
+  --accent-glow:   rgba(234,88,12,0.5);
+  --accent-text:   #fdba74;
+  --accent-dot:    #fb923c;
+  --accent-dim:    rgba(234,88,12,0.08);
+  --accent-border: rgba(234,88,12,0.3);
+  --nebula-1:      rgba(234,88,12,0.14);
+  --nebula-2:      rgba(220,38,38,0.10);
+  --nebula-3:      rgba(124,58,237,0.08);
+  --scroll-thumb:  rgba(234,88,12,0.35);
+}
+[data-theme="white"] {
+  --accent:        #6366f1;
+  --accent-2:      #4f46e5;
+  --accent-soft:   rgba(99,102,241,0.12);
+  --accent-glow:   rgba(99,102,241,0.35);
+  --accent-text:   #4338ca;
+  --accent-dot:    #6366f1;
+  --accent-dim:    rgba(99,102,241,0.06);
+  --accent-border: rgba(99,102,241,0.25);
+  --void:          #f8fafc;
+  --deep:          #f1f5f9;
+  --nebula-1:      rgba(99,102,241,0.08);
+  --nebula-2:      rgba(37,99,235,0.06);
+  --nebula-3:      rgba(219,39,119,0.05);
+  --nebula-4:      rgba(6,182,212,0.03);
+  --text-bright:   #0f172a;
+  --text-mid:      #334155;
+  --text-dim:      #64748b;
+  --text-faint:    #94a3b8;
+  --glass-bg:      rgba(0,0,0,0.03);
+  --glass-bg-2:    rgba(0,0,0,0.05);
+  --glass-border:  rgba(0,0,0,0.08);
+  --glass-border-2:rgba(0,0,0,0.13);
+  --sidebar-bg:    rgba(241,245,249,0.97);
+  --header-bg:     rgba(248,250,252,0.8);
+  --scroll-thumb:  rgba(99,102,241,0.3);
+}
+
+/* ── Visual Themes ──────────────────────────────────────────── */
+
+/* OCEAN */
+[data-visual-theme="ocean"] #space-bg {
+  background: linear-gradient(180deg, #010b18 0%, #011a2e 40%, #01111f 100%);
+}
+[data-visual-theme="ocean"] #nebula-layer {
+  background:
+    radial-gradient(ellipse at 20% 60%, rgba(6,90,160,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(6,182,212,0.18) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 85%, rgba(2,55,100,0.20) 0%, transparent 45%);
+}
+[data-visual-theme="ocean"] #vt-overlay {
+  display: block;
+  background: linear-gradient(180deg, rgba(6,182,212,0.04) 0%, rgba(37,99,235,0.06) 50%, rgba(6,182,212,0.04) 100%);
+  animation: oceanWave 8s ease-in-out infinite;
+}
+[data-visual-theme="ocean"] #bh-core {
+  background: radial-gradient(circle at 40% 40%, #000 25%, #0369a1 55%, rgba(6,182,212,0.25) 70%, transparent 100%);
+}
+
+/* PROFESSIONAL */
+[data-visual-theme="professional"] #space-bg    { background: #0a0a10; }
+[data-visual-theme="professional"] #bh-wrap     { opacity: 0.15; }
+[data-visual-theme="professional"] #stars-canvas { opacity: 0.2; }
+[data-visual-theme="professional"] #nebula-layer { animation: none; opacity: 0.6; }
+[data-visual-theme="professional"] #vt-overlay {
+  display: block;
+  background:
+    repeating-linear-gradient(0deg,  transparent, transparent 39px, rgba(255,255,255,0.015) 39px, rgba(255,255,255,0.015) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.01)  79px, rgba(255,255,255,0.01)  80px);
+  animation: none;
+}
+[data-visual-theme="professional"] .task-card { border-radius: 8px; }
+[data-visual-theme="professional"] .task-card:hover { transform: translateX(2px); box-shadow: none !important; }
+[data-visual-theme="professional"] #launch-btn { animation: none; }
+
+/* NEON PREMIUM — locked behind Pro plan */
+[data-visual-theme="neon"] #space-bg { background: #020206; }
+[data-visual-theme="neon"] #nebula-layer {
+  background:
+    radial-gradient(ellipse at 15% 55%, rgba(124,58,237,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 82% 18%, rgba(6,182,212,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 58% 82%, rgba(219,39,119,0.07) 0%, transparent 42%);
+}
+[data-visual-theme="neon"] #vt-overlay {
+  display: block;
+  background:
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(124,58,237,0.04) 60px),
+    repeating-linear-gradient(0deg,  transparent, transparent 59px, rgba(124,58,237,0.04) 60px);
+  animation: neonGridPulse 4s ease-in-out infinite;
+}
+[data-visual-theme="neon"] .task-card:hover {
+  box-shadow: 0 0 20px var(--accent-soft), 0 0 1px var(--accent) inset;
+  border-color: var(--accent-border);
+}
+[data-visual-theme="neon"] #bh-core {
+  box-shadow: 0 0 30px var(--accent-glow), 0 0 60px rgba(6,182,212,0.15), 0 0 100px rgba(0,0,0,0.9) inset;
+}
+
+/* ABSTRACT MOTION — locked behind Pro plan */
+[data-visual-theme="abstract"] #space-bg { background: #050310; }
+[data-visual-theme="abstract"] #nebula-layer {
+  animation: abstractPulse 6s ease-in-out infinite alternate;
+}
+[data-visual-theme="abstract"] #vt-overlay {
+  display: block;
+  background: conic-gradient(from 0deg at 30% 40%, rgba(124,58,237,0.04), rgba(6,182,212,0.04), rgba(219,39,119,0.03), rgba(124,58,237,0.04));
+  animation: abstractRotate 20s linear infinite;
+  border-radius: 50%;
+  transform-origin: center;
+}
+[data-visual-theme="abstract"] .task-card { border-radius: 14px; }
+[data-visual-theme="abstract"] .task-card:hover { transform: translateX(4px) translateY(-2px) rotate(0.3deg); }
+
+/* ── Density ────────────────────────────────────────────────── */
+[data-density="compact"]   .task-card { padding: 8px 12px;  border-radius: 9px; }
+[data-density="comfortable"] .task-card { padding: 13px 15px; border-radius: 12px; }
+[data-density="spacious"]  .task-card { padding: 18px 20px; border-radius: 16px; }
+[data-density="compact"]   #tasks-wrap { gap: 12px; padding: 12px 20px 20px; }
+[data-density="spacious"]  #tasks-wrap { gap: 28px; padding: 24px 32px 36px; }
+[data-density="compact"]   .task-title { font-size: 12.5px; }
+[data-density="spacious"]  .task-title { font-size: 15px; }
+[data-density="compact"]   #input-area { padding: 10px 20px; }
+[data-density="spacious"]  #input-area { padding: 18px 32px; }
+[data-density="compact"]   #topbar { padding: 12px 20px 10px; }
+[data-density="spacious"]  #topbar { padding: 20px 32px 18px; }
+
+/* ── Animation Control ──────────────────────────────────────── */
+[data-animations="none"]    * { animation: none !important; transition: none !important; }
+[data-animations="reduced"] * { animation-duration: 0.01ms !important; transition-duration: 0.15s !important; }
+
+/* ── Login Theme Toggle (Hidden by default) ────────────────── */
+.auth-theme-row .theme-swatch {
+  display: none;
+}
+
+.auth-theme-row.show-themes .theme-swatch {
+  display: inline-block;
+}
+
+.auth-theme-label {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.auth-theme-label:hover {
+  color: var(--accent);
+}

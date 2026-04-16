@@ -1,0 +1,143 @@
+/* ================================================================
+   NEXUS CRM v4 — animations.css
+   All keyframes — GPU-optimized (transform + opacity only)
+   ================================================================ */
+
+/* ── Background ──────────────────────────────────────────────── */
+@keyframes nebulaPulse {
+  /* opacity is compositor-only — no layout/paint */
+  0%   { opacity: .6; }
+  100% { opacity: 1;  }
+}
+
+/* vortexSpin uses transform: rotate — GPU composited */
+@keyframes vortexSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes ringPulse {
+  0%,100% { opacity: .4; transform: scale(1); }
+  50%     { opacity: .15; transform: scale(1.06); }
+}
+
+/* ── Theme overlays ──────────────────────────────────────────── */
+@keyframes oceanWave {
+  0%,100% { opacity: .6; transform: translateY(0); }
+  50%     { opacity: 1;  transform: translateY(-8px); }
+}
+
+@keyframes neonGridPulse {
+  0%,100% { opacity: .5; }
+  50%     { opacity: 1;  }
+}
+
+@keyframes abstractPulse {
+  0%   { transform: scale(1)    rotate(0deg);    opacity: .7; }
+  33%  { transform: scale(1.04) rotate(1deg);    opacity: 1;  }
+  66%  { transform: scale(.97)  rotate(-.5deg);  opacity: .85;}
+  100% { transform: scale(1.02) rotate(.5deg);   opacity: 1;  }
+}
+
+@keyframes abstractRotate {
+  from { transform: rotate(0deg)   scale(2); }
+  to   { transform: rotate(360deg) scale(2); }
+}
+
+/* ── Task lifecycle ──────────────────────────────────────────── */
+@keyframes taskAppear {
+  0%   { opacity: 0; transform: translateY(-14px) scale(.92); filter: brightness(2.5); }
+  65%  {             transform: translateY(2px)   scale(1.02); filter: brightness(1.2); }
+  100% { opacity: 1; transform: translateY(0)     scale(1);    filter: brightness(1);   }
+}
+
+/* Black-hole absorption — complete composited path */
+@keyframes taskAbsorb {
+  0%   { opacity: 1; transform: scale(1)    translateX(0);   filter: brightness(1);   }
+  40%  {             transform: scale(1.04) translateX(28px); filter: brightness(1.8) hue-rotate(40deg); }
+  100% { opacity: 0; transform: scale(.1)  translateX(160px); filter: brightness(0);  }
+}
+
+/* ── UI elements ─────────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 12px var(--accent-glow), 0 0 28px rgba(0,0,0,0); }
+  50%     { box-shadow: 0 0 22px var(--accent-glow), 0 0 48px var(--accent-soft); }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+@keyframes panelSlideIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0);  }
+  25%     { transform: translateX(-6px); }
+  75%     { transform: translateX(6px);  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Auth page ───────────────────────────────────────────────── */
+@keyframes authCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+@keyframes authCollapse {
+  0%   { opacity: 1; transform: scale(1);    }
+  60%  { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(.85) translateY(-20px); }
+}
+
+@keyframes dashboardReveal {
+  from { opacity: 0; transform: scale(.98); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+/* ── Warp Speed (first-login onboarding) ─────────────────────── */
+@keyframes warpStar {
+  0%   { transform: translateZ(0)   scale(1);   opacity: 1; }
+  100% { transform: translateZ(800px) scale(6); opacity: 0; }
+}
+
+@keyframes warpFade {
+  0%,80% { opacity: 1; }
+  100%   { opacity: 0; }
+}
+
+/* ── Premium modal ───────────────────────────────────────────── */
+@keyframes premiumGlitch {
+  0%,95% { clip-path: none; transform: none; }
+  96%    { clip-path: inset(20% 0 60% 0); transform: translateX(-4px); }
+  97%    { clip-path: inset(60% 0 20% 0); transform: translateX(4px);  }
+  98%    { clip-path: inset(40% 0 40% 0); transform: translateX(-2px); }
+  100%   { clip-path: none; transform: none; }
+}
+
+@keyframes premiumScan {
+  from { top: -10%; }
+  to   { top: 110%; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0);    }
+  to   { opacity: 0; transform: translateX(20px); max-height: 0; padding: 0; margin: 0; }
+}

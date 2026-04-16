@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+  data-theme=""
+  data-visual-theme="galaxy"
+  data-density="comfortable"
+  data-animations="full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS CRM — Multiverse Task Engine. Gerencie suas tarefas em outra dimensão.">
+<title>NEXUS CRM v4 — Multiverse Task Engine</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Stylesheets (modular) -->
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/animations.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/settings.css">
+
+<!-- Supabase Client -->
+<script type="module" src="/js/supabase-client.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     WARP SPEED LAYER (first-login onboarding)
+============================================================ -->
+<div id="warp-layer" class="hidden">
+  <canvas id="warp-canvas"></canvas>
+  <div class="warp-logo">NEXUS CRM</div>
+</div>
+
+<!-- ============================================================
+     SPACE BACKGROUND (always visible)
+============================================================ -->
+<div id="space-bg">
+  <div id="nebula-layer"></div>
+  <div id="vt-overlay"></div>
+  <canvas id="stars-canvas"></canvas>
+  <div id="bh-wrap">
+    <div id="bh-core"></div>
+    <div id="bh-ring1"></div>
+    <div id="bh-ring2"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     AUTH SCREEN
+============================================================ -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="auth-logo-title">
+        NEXUS<span class="auth-logo-dot"></span>CRM
+      </div>
+      <div class="auth-logo-sub">Multiverse Task Engine · V4</div>
+    </div>
+
+    <!-- Login / Signup tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">Entrar</button>
+      <button class="auth-tab"        data-auth-tab="signup">Cadastrar</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-pane">
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="login-email" class="auth-input" placeholder="nave@nexus.io" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label>Senha</label>
+        <input type="password" id="login-password" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button id="login-submit" class="auth-submit">ENTRAR NO MULTIVERSO</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signup-pane" style="display:none">
+      <div class="auth-field">
+        <label>Nome</label>
+        <input type="text"     id="signup-name"     class="auth-input" placeholder="Seu nome" autocomplete="name">
+      </div>
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email"    id="signup-email"    class="auth-input" placeholder="nave@nexus.io" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label>Senha</label>
+        <input type="password" id="signup-password" class="auth-input" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+      </div>
+      <button id="signup-submit" class="auth-submit">CRIAR CONTA</button>
+    </div>
+
+    <!-- Error feedback -->
+    <div id="auth-error" class="auth-error"></div>
+
+    <!-- Theme picker on auth screen -->
+    <div class="auth-theme-row">
+      <span class="auth-theme-label">TEMA</span>
+      <div id="theme-swatches" style="display:flex;gap:6px">
+        <div class="theme-swatch active" data-t=""       style="background:#7c3aed" title="Nebula"></div>
+        <div class="theme-swatch"        data-t="blue"   style="background:#2563eb" title="Azul"></div>
+        <div class="theme-swatch"        data-t="green"  style="background:#059669" title="Verde"></div>
+        <div class="theme-swatch"        data-t="red"    style="background:#dc2626" title="Vermelho"></div>
+        <div class="theme-swatch"        data-t="orange" style="background:#ea580c" title="Laranja"></div>
+        <div class="theme-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8" title="Claro"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APP SHELL (hidden until auth)
+============================================================ -->
+<div id="app">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div id="logo-area">
+      <div id="logo-title">NEXUS CRM</div>
+      <div id="logo-sub">Multiverse Task Engine</div>
+      <div id="logo-badge">V4 · CONSTELLATION</div>
+    </div>
+
+    <div id="theme-section">
+      <div id="theme-label">Cor do Sistema</div>
+      <div id="theme-swatches-sidebar" style="display:flex;gap:7px;flex-wrap:wrap">
+        <div class="theme-swatch active" data-t=""       style="background:#7c3aed"></div>
+        <div class="theme-swatch"        data-t="blue"   style="background:#2563eb"></div>
+        <div class="theme-swatch"        data-t="green"  style="background:#059669"></div>
+        <div class="theme-swatch"        data-t="red"    style="background:#dc2626"></div>
+        <div class="theme-swatch"        data-t="orange" style="background:#ea580c"></div>
+        <div class="theme-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8"></div>
+      </div>
+    </div>
+
+    <div id="lists-section">
+      <div id="lists-heading">Dimensões</div>
+      <div id="lists-nav"></div>
+    </div>
+
+    <div id="sidebar-footer">
+      <button id="add-list-btn">
+        <span class="plus-icon">+</span>
+        <span>Nova Dimensão</span>
+      </button>
+      <div id="new-list-modal">
+        <input type="text" id="new-list-name-input" placeholder="Nome da dimensão…" maxlength="32">
+        <button id="confirm-list-btn">CRIAR DIMENSÃO</button>
+      </div>
+
+      <!-- User row -->
+      <div id="user-row" onclick="openSettings()">
+        <div id="user-avatar">N</div>
+        <div>
+          <div id="user-name">—</div>
+          <div id="user-plan">FREE</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ────────────────────────────────────────────────── -->
+  <main id="main">
+
+    <!-- Offline banner -->
+    <div id="offline-banner">📡 Modo offline — suas tarefas estão salvas localmente</div>
+
+    <!-- Topbar -->
+    <div id="topbar">
+      <button id="menu-toggle">☰</button>
+
+      <div id="header-left">
+        <div>
+          <div id="header-list-name-wrap">
+            <span id="header-list-name">—</span>
+            <button id="edit-title-btn" title="Renomear">✎</button>
+            <input type="text" id="header-title-edit" maxlength="32" placeholder="Nome…">
+          </div>
+          <div id="header-sub">Nexus · Dimensão Ativa</div>
+        </div>
+      </div>
+
+      <div id="header-stats">
+        <div class="stat-chip"><span class="stat-val" id="stat-total">0</span>Total</div>
+        <div class="stat-chip"><span class="stat-val" id="stat-done">0</span>Concluídas</div>
+        <div class="stat-chip"><span class="stat-val" id="stat-high">0</span>Urgentes</div>
+      </div>
+
+      <button id="customize-btn" onclick="openSettings()">
+        <span class="cb-icon">⚙</span><span>Personalizar</span>
+      </button>
+    </div>
+
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <div id="search-wrap">
+        <span id="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar missões…">
+      </div>
+      <select class="filter-select" id="filter-status">
+        <option value="">Todos os status</option>
+        <option value="new">Novo</option>
+        <option value="progress">Em Progresso</option>
+        <option value="waiting">Aguardando</option>
+        <option value="done">Concluído</option>
+      </select>
+      <select class="filter-select" id="filter-priority">
+        <option value="">Todas as prioridades</option>
+        <option value="high">Alta</option>
+        <option value="mid">Média</option>
+        <option value="low">Baixa</option>
+      </select>
+      <button id="clear-filters-btn" class="hidden">✕ Limpar</button>
+    </div>
+
+    <!-- Task Input -->
+    <div id="input-area">
+      <div id="input-row">
+        <div id="input-fields">
+          <input type="text" id="task-title-in" placeholder="Nova missão para esta dimensão…" maxlength="120">
+          <div id="input-bottom-row">
+            <textarea id="task-desc-in" placeholder="Descrição opcional…" maxlength="300"></textarea>
+            <select class="mini-select" id="task-status-in">
+              <option value="new">Novo</option>
+              <option value="progress">Em Progresso</option>
+              <option value="waiting">Aguardando</option>
+              <option value="done">Concluído</option>
+            </select>
+            <select class="mini-select" id="task-priority-in">
+              <option value="mid">Média</option>
+              <option value="high">Alta ⚠</option>
+              <option value="low">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <button id="launch-btn" onclick="addTask()">LANÇAR</button>
+      </div>
+    </div>
+
+    <!-- Tasks -->
+    <div id="tasks-wrap">
+      <div id="no-results">Nenhuma missão encontrada com esses filtros.</div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     EDIT MODAL
+============================================================ -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+  <div id="edit-modal" onclick="event.stopPropagation()">
+    <div id="modal-title-hd">✎ Editar Missão</div>
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-field">
+      <label>Título</label>
+      <input type="text" class="modal-input" id="modal-title-in" maxlength="120">
+    </div>
+    <div class="modal-field">
+      <label>Descrição</label>
+      <textarea class="modal-input" id="modal-desc-in" rows="3" maxlength="300"></textarea>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Status</label>
+        <select class="modal-select" id="modal-status-in">
+          <option value="new">Novo</option>
+          <option value="progress">Em Progresso</option>
+          <option value="waiting">Aguardando</option>
+          <option value="done">Concluído</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Prioridade</label>
+        <select class="modal-select" id="modal-priority-in">
+          <option value="mid">Média</option>
+          <option value="high">Alta</option>
+          <option value="low">Baixa</option>
+        </select>
+      </div>
+    </div>
+    <button id="modal-save-btn" onclick="saveTask()">SALVAR MISSÃO</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SETTINGS PANEL
+============================================================ -->
+<div id="settings-overlay" onclick="closeSettings()"></div>
+<div id="settings-panel" onclick="event.stopPropagation()">
+  <div id="settings-header">
+    <div>
+      <div id="settings-title">⚙ Personalização</div>
+      <div id="settings-subtitle">Nexus CRM · Sistema de Configurações v4</div>
+    </div>
+    <button id="settings-close" onclick="closeSettings()">✕</button>
+  </div>
+
+  <div id="settings-tabs">
+    <button class="settings-tab active" data-tab="appearance" onclick="switchTab(this,'appearance')"><span class="tab-icon">🎨</span> Aparência</button>
+    <button class="settings-tab"        data-tab="themes"     onclick="switchTab(this,'themes')">    <span class="tab-icon">🌌</span> Temas</button>
+    <button class="settings-tab"        data-tab="layout"     onclick="switchTab(this,'layout')">    <span class="tab-icon">⚙</span> Layout</button>
+    <button class="settings-tab"        data-tab="behavior"   onclick="switchTab(this,'behavior')">  <span class="tab-icon">🧠</span> Comportamento</button>
+    <button class="settings-tab"        data-tab="account"    onclick="switchTab(this,'account')">   <span class="tab-icon">👤</span> Conta</button>
+    <button class="settings-tab"        data-tab="future"     onclick="switchTab(this,'future')">    <span class="tab-icon">🚀</span> Futuro</button>
+  </div>
+
+  <div id="settings-content">
+
+    <!-- APARÊNCIA -->
+    <div class="settings-pane active" id="pane-appearance">
+      <div class="s-section">
+        <div class="s-section-title">Cor do Sistema</div>
+        <div class="s-swatches">
+          <div class="s-swatch active" data-t=""       style="background:#7c3aed" onclick="setColorTheme('')"></div>
+          <div class="s-swatch"        data-t="blue"   style="background:#2563eb" onclick="setColorTheme('blue')"></div>
+          <div class="s-swatch"        data-t="green"  style="background:#059669" onclick="setColorTheme('green')"></div>
+          <div class="s-swatch"        data-t="red"    style="background:#dc2626" onclick="setColorTheme('red')"></div>
+          <div class="s-swatch"        data-t="orange" style="background:#ea580c" onclick="setColorTheme('orange')"></div>
+          <div class="s-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8" onclick="setColorTheme('white')"></div>
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Intensidade do Glow</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Intensidade</span><span class="s-slider-val" id="glow-val">70%</span></div>
+          <input type="range" class="s-slider" id="glow-slider" min="0" max="100" value="70" oninput="updateGlow(this.value)">
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Desfoque (Glassmorphism)</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Blur</span><span class="s-slider-val" id="blur-val">24px</span></div>
+          <input type="range" class="s-slider" id="blur-slider" min="0" max="48" value="24" oninput="updateBlur(this.value)">
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Transparência</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Opacidade Glass</span><span class="s-slider-val" id="trans-val">3.5%</span></div>
+          <input type="range" class="s-slider" id="trans-slider" min="1" max="20" value="3.5" step="0.5" oninput="updateTransparency(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMAS -->
+    <div class="settings-pane" id="pane-themes">
+      <div class="s-section">
+        <div class="s-section-title">Tema Visual</div>
+        <div class="vt-grid">
+          <div class="vt-card active" data-vt="galaxy"       onclick="applyVisualTheme('galaxy',this)"><div class="vt-preview vtp-galaxy"></div><div class="vt-name">Galáxia</div><div class="vt-desc">Nebulas, estrelas e buraco negro.</div></div>
+          <div class="vt-card"        data-vt="professional" onclick="applyVisualTheme('professional',this)"><div class="vt-preview vtp-professional"></div><div class="vt-name">Profissional</div><div class="vt-desc">Grid limpo. Foco em produtividade.</div></div>
+          <div class="vt-card"        data-vt="ocean"        onclick="applyVisualTheme('ocean',this)"><div class="vt-preview vtp-ocean"></div><div class="vt-name">Oceano</div><div class="vt-desc">Ondas suaves e transparência fluida.</div></div>
+          <div class="vt-card locked" data-vt="neon"         onclick="applyVisualTheme('neon',this)"><div class="vt-preview vtp-neon"></div><div class="vt-name">Neon Premium</div><div class="vt-desc">Grid técnico e glow high-end.</div></div>
+          <div class="vt-card locked" data-vt="abstract"     onclick="applyVisualTheme('abstract',this)" style="grid-column:1/-1"><div class="vt-preview vtp-abstract" style="height:50px"></div><div class="vt-name">Abstract Motion</div><div class="vt-desc">Formas dinâmicas que reagem às cores do sistema.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAYOUT -->
+    <div class="settings-pane" id="pane-layout">
+      <div class="s-section">
+        <div class="s-section-title">Densidade da Interface</div>
+        <div class="s-radio-group">
+          <button class="s-radio-btn" data-density="compact"      onclick="setDensity('compact',this)">Compacto</button>
+          <button class="s-radio-btn active" data-density="comfortable" onclick="setDensity('comfortable',this)">Confortável</button>
+          <button class="s-radio-btn" data-density="spacious"     onclick="setDensity('spacious',this)">Espaçoso</button>
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Padding dos Cards</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Padding</span><span class="s-slider-val" id="card-pad-val">13px</span></div>
+          <input type="range" class="s-slider" id="card-pad-slider" min="6" max="24" value="13" oninput="updateCardPad(this.value)">
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Espaçamento</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Gap das Tarefas</span><span class="s-slider-val" id="gap-val">22px</span></div>
+          <input type="range" class="s-slider" id="gap-slider" min="6" max="40" value="22" oninput="updateGap(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPORTAMENTO -->
+    <div class="settings-pane" id="pane-behavior">
+      <div class="s-section">
+        <div class="s-section-title">Animações</div>
+        <div class="s-radio-group">
+          <button class="s-radio-btn active" data-anim="full"    onclick="setAnimations('full',this)">Completas</button>
+          <button class="s-radio-btn"        data-anim="reduced" onclick="setAnimations('reduced',this)">Reduzidas</button>
+          <button class="s-radio-btn"        data-anim="none"    onclick="setAnimations('none',this)">Desligadas</button>
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Velocidade de Transição</div>
+        <div class="s-slider-row">
+          <div class="s-slider-label"><span>Duração</span><span class="s-slider-val" id="speed-val">250ms</span></div>
+          <input type="range" class="s-slider" id="speed-slider" min="50" max="600" value="250" oninput="updateSpeed(this.value)">
+        </div>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Feedback Visual</div>
+        <div class="s-toggle-row">
+          <div class="s-toggle-info"><div class="s-toggle-name">Animação de Lançamento</div><div class="s-toggle-desc">Glow pulsante no botão Lançar</div></div>
+          <label class="s-toggle"><input type="checkbox" checked onchange="togglePref('launchAnim',this)"><span class="s-toggle-track"></span></label>
+        </div>
+        <div class="s-toggle-row">
+          <div class="s-toggle-info"><div class="s-toggle-name">Buraco Negro</div><div class="s-toggle-desc">Elemento decorativo espacial</div></div>
+          <label class="s-toggle"><input type="checkbox" checked onchange="toggleBlackHole(this)"><span class="s-toggle-track"></span></label>
+        </div>
+        <div class="s-toggle-row">
+          <div class="s-toggle-info"><div class="s-toggle-name">Canvas de Estrelas</div><div class="s-toggle-desc">Partículas de fundo animadas</div></div>
+          <label class="s-toggle"><input type="checkbox" checked onchange="toggleStars(this)"><span class="s-toggle-track"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTA -->
+    <div class="settings-pane" id="pane-account">
+      <div class="s-section">
+        <div class="s-section-title">Plano Atual</div>
+        <div id="settings-plan" class="settings-plan-badge free">FREE</div>
+        <p style="font-size:11px;color:var(--text-dim);line-height:1.6;margin-bottom:16px">
+          Usuários Free têm acesso ao tema Galáxia e Profissional.<br>
+          Upgrade para Pro e desbloqueie Oceano, Neon e Abstract.
+        </p>
+        <button onclick="openPremiumModal()"
+          style="width:100%;padding:12px;background:linear-gradient(135deg,#7c3aed,#4f46e5,#06b6d4);border:none;border-radius:10px;color:#fff;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer">
+          ★ UPGRADE PARA PRO
+        </button>
+      </div>
+      <div class="s-section">
+        <div class="s-section-title">Sessão</div>
+        <button id="logout-btn"
+          style="width:100%;padding:10px;background:none;border:1px solid var(--danger);border-radius:8px;color:var(--danger);font-size:11px;font-family:'Orbitron',monospace;letter-spacing:1px;cursor:pointer;transition:all .2s"
+          onmouseenter="this.style.background='rgba(239,68,68,.1)'"
+          onmouseleave="this.style.background='none'">
+          SAIR DO SISTEMA
+        </button>
+      </div>
+    </div>
+
+    <!-- FUTURO -->
+    <div class="settings-pane" id="pane-future">
+      <div class="s-section">
+        <div class="s-section-title">Em Desenvolvimento</div>
+        <p style="font-size:11px;color:var(--text-dim);margin-bottom:16px;line-height:1.6">Funcionalidades planejadas para versões futuras.</p>
+        <div class="future-item"><div><div class="future-name">📅 Datas e Deadlines</div><div class="future-desc">Calendário com alertas de prazo</div></div><div class="future-badge">V5</div></div>
+        <div class="future-item"><div><div class="future-name">👥 Colaboração Multi-usuário</div><div class="future-desc">Compartilhar dimensões com equipes</div></div><div class="future-badge">V5</div></div>
+        <div class="future-item"><div><div class="future-name">📊 Analytics</div><div class="future-desc">Gráficos de produtividade</div></div><div class="future-badge">V6</div></div>
+        <div class="future-item"><div><div class="future-name">🤖 IA Integrada</div><div class="future-desc">Sugestões automáticas de prioridade</div></div><div class="future-badge">V6</div></div>
+        <div class="future-item"><div><div class="future-name">🔔 Notificações Push</div><div class="future-desc">Alertas em tempo real</div></div><div class="future-badge">V6</div></div>
+        <div class="future-item"><div><div class="future-name">🎙 Entrada por Voz</div><div class="future-desc">Criar tarefas por comando de voz</div></div><div class="future-badge">V7</div></div>
+      </div>
+    </div>
+
+  </div><!-- /settings-content -->
+
+  <div id="settings-footer">
+    <button id="settings-reset-btn" onclick="resetSettings()">↺ Restaurar Padrões</button>
+    <span id="settings-version">NEXUS CRM · V4 · CONSTELLATION</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     PREMIUM UPGRADE MODAL
+============================================================ -->
+<div id="premium-overlay" class="modal-overlay" onclick="closePremiumModal()">
+  <div id="premium-modal" onclick="event.stopPropagation()">
+    <button class="premium-close" onclick="event.stopPropagation(); closePremiumModal();">✕</button>
+
+    <div class="premium-title">⚡ NEXUS PRO</div>
+    <div class="premium-sub">Desbloqueie temas premium e recursos avançados. Leve sua produtividade para outro universo.</div>
+
+    <!-- Locked themes preview -->
+    <div class="premium-locked-theme">
+      <div class="premium-theme-preview vtp-ocean"></div>
+      <div><div class="premium-theme-name">Oceano</div><div class="premium-theme-desc">Ondas e profundidade aquática</div></div>
+      <div class="premium-lock">🔒</div>
+    </div>
+    <div class="premium-locked-theme">
+      <div class="premium-theme-preview vtp-neon"></div>
+      <div><div class="premium-theme-name">Neon Premium</div><div class="premium-theme-desc">Grid técnico, estética high-end</div></div>
+      <div class="premium-lock">🔒</div>
+    </div>
+    <div class="premium-locked-theme">
+      <div class="premium-theme-preview vtp-abstract"></div>
+      <div><div class="premium-theme-name">Abstract Motion</div><div class="premium-theme-desc">Formas dinâmicas e movimento</div></div>
+      <div class="premium-lock">🔒</div>
+    </div>
+
+    <div class="premium-price">
+      <div class="premium-amount">R$29</div>
+      <div class="premium-period">por mês · cancele quando quiser</div>
+    </div>
+
+    <button class="premium-cta" onclick="alert('Integração Stripe — configure em /api/checkout')">
+      ⚡ ATIVAR NEXUS PRO AGORA
+    </button>
+    <span class="premium-dismiss" onclick="closePremiumModal()">Continuar com o plano Free</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     UTILITIES
+============================================================ -->
+<div id="toast-container"></div>
+<div id="sync-indicator"><span class="sync-dot"></span>Sincronizando…</div>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script type="module" src="/js/app.js"></script>
+
+</body>
+</html>
