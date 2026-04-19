@@ -1,5 +1,6 @@
 /**
- * NEXUS CRM v4 — auth.js
+ * NEXUS CRM v5 — auth.js
+ * =====================================================================
  * Handles all authentication flows: sign-up, sign-in, sign-out.
  * Manages the auth screen ↔ dashboard SPA transition.
  *
