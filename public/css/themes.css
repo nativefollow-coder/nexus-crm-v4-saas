@@ -224,6 +224,73 @@
 [data-visual-theme="abstract"] .task-card { border-radius: 14px; }
 [data-visual-theme="abstract"] .task-card:hover { transform: translateX(4px) translateY(-2px) rotate(0.3deg); }
 
+/* ================================================================
+   IDEIA 2 — CORPORATE VISUAL THEME
+   Tema claro para profissionais. Sem fundo espacial.
+   ================================================================ */
+[data-visual-theme="corporate"] #space-bg,
+[data-visual-theme="corporate"] #stars-canvas,
+[data-visual-theme="corporate"] #bh-wrap {
+  display: none !important;
+}
+[data-visual-theme="corporate"] body {
+  background: #f1f5f9;
+}
+[data-visual-theme="corporate"] {
+  --void:          #f8fafc;
+  --deep:          #f1f5f9;
+  --text-bright:   #0f172a;
+  --text-mid:      #334155;
+  --text-dim:      #64748b;
+  --text-faint:    #94a3b8;
+  --glass-bg:      rgba(255,255,255,0.85);
+  --glass-bg-2:    rgba(255,255,255,0.95);
+  --glass-border:  rgba(0,0,0,0.08);
+  --glass-border-2:rgba(0,0,0,0.13);
+  --sidebar-bg:    rgba(248,250,252,0.98);
+  --header-bg:     rgba(255,255,255,0.92);
+  --scroll-thumb:  rgba(99,102,241,0.25);
+  --nebula-1:      transparent;
+  --nebula-2:      transparent;
+  --nebula-3:      transparent;
+  --nebula-4:      transparent;
+}
+[data-visual-theme="corporate"] #main {
+  background: #f1f5f9;
+}
+[data-visual-theme="corporate"] #topbar {
+  background: rgba(255,255,255,0.92);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+[data-visual-theme="corporate"] #sidebar {
+  background: rgba(248,250,252,0.98);
+  border-right: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 2px 0 12px rgba(0,0,0,0.05);
+}
+[data-visual-theme="corporate"] .task-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  border-radius: 10px;
+}
+[data-visual-theme="corporate"] .task-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  transform: translateY(-1px);
+  border-color: rgba(0,0,0,0.12);
+}
+[data-visual-theme="corporate"] #launch-btn {
+  animation: none;
+}
+[data-visual-theme="corporate"] #input-area {
+  background: rgba(255,255,255,0.9);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+[data-visual-theme="corporate"] #toolbar {
+  background: rgba(248,250,252,0.95);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
 /* ── Density ────────────────────────────────────────────────── */
 [data-density="compact"]   .task-card { padding: 8px 12px;  border-radius: 9px; }
 [data-density="comfortable"] .task-card { padding: 13px 15px; border-radius: 12px; }
@@ -241,24 +308,230 @@
 [data-animations="none"]    * { animation: none !important; transition: none !important; }
 [data-animations="reduced"] * { animation-duration: 0.01ms !important; transition-duration: 0.15s !important; }
 
-/* ── Login Theme Toggle (Hidden by default) ────────────────── */
-.auth-theme-row .theme-swatch {
-  display: none;
+/* ================================================================
+   IDEIA 1 — LOGIN THEME: PROFISSIONAL
+   Classe aplicada ao <body> via JS quando o usuário escolhe
+   o tema "Profissional" na tela de login.
+   ================================================================ */
+
+/* Oculta o fundo espacial apenas na tela de login */
+body.login-theme-professional #space-bg,
+body.login-theme-professional #stars-canvas,
+body.login-theme-professional #bh-wrap {
+  display: none !important;
 }
 
-.auth-theme-row.show-themes .theme-swatch {
-  display: inline-block;
+/* Fundo limpo no body */
+body.login-theme-professional {
+  background: linear-gradient(135deg, #f0f4f8 0%, #e8edf2 100%);
+  min-height: 100vh;
 }
 
-.auth-theme-label {
+/* Auth card com estilo corporativo */
+body.login-theme-professional .auth-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.10);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Título e subtítulo */
+body.login-theme-professional .auth-logo-title {
+  color: #1e293b;
+}
+body.login-theme-professional .auth-logo-sub {
+  color: #64748b;
+}
+
+/* Labels dos campos */
+body.login-theme-professional .auth-field label {
+  color: #475569;
+}
+
+/* Inputs */
+body.login-theme-professional .auth-input {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+body.login-theme-professional .auth-input::placeholder {
+  color: #94a3b8;
+}
+body.login-theme-professional .auth-input:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.10);
+}
+
+/* Abas de login/cadastro */
+body.login-theme-professional .auth-tab {
+  color: #64748b;
+  border-bottom-color: #e2e8f0;
+}
+body.login-theme-professional .auth-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Mensagens de erro */
+body.login-theme-professional .auth-error {
+  color: #dc2626;
+}
+
+/* Área de tema/cor na auth-card */
+body.login-theme-professional .auth-theme-label {
+  color: #64748b;
+}
+body.login-theme-professional .auth-login-theme-label {
+  color: #64748b;
+}
+
+/* ── Login Theme Row (Ideia 1 — COR + TEMA) ────────────────── */
+
+/* Área que contém os dois controles: COR e TEMA */
+.auth-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Grupo de COR (swatches) */
+.auth-color-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grupo de TEMA (dropdown de login theme) */
+.auth-login-theme-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Label clicável "TEMA" */
+.auth-login-theme-label {
   cursor: pointer;
   color: var(--text-dim);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
   transition: color 0.2s;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.auth-login-theme-label:hover {
+  color: var(--accent);
+}
+.auth-login-theme-label .ltt-arrow {
+  font-size: 8px;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.auth-login-theme-group.open .ltt-arrow {
+  transform: rotate(180deg);
 }
 
-.auth-theme-label:hover {
+/* Dropdown flutuante */
+.auth-login-theme-dropdown {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: var(--glass-bg-2, rgba(15,10,35,0.96));
+  border: 1px solid var(--glass-border-2, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 160px;
+  z-index: 200;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+body.login-theme-professional .auth-login-theme-dropdown {
+  background: #ffffff;
+  border-color: rgba(0,0,0,0.10);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.14);
+}
+.auth-login-theme-group.open .auth-login-theme-dropdown {
+  display: block;
+  animation: fadeInUp 0.15s ease both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Opções do dropdown */
+.ltt-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-mid, #cbd5e1);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.ltt-option:hover {
+  background: var(--accent-dim, rgba(124,58,237,0.10));
+  color: var(--text-bright, #f1f5f9);
+}
+.ltt-option.active {
+  background: var(--accent-soft, rgba(124,58,237,0.15));
+  color: var(--accent-text, #c4b5fd);
+  font-weight: 600;
+}
+body.login-theme-professional .ltt-option {
+  color: #475569;
+}
+body.login-theme-professional .ltt-option:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+body.login-theme-professional .ltt-option.active {
+  background: rgba(124,58,237,0.08);
   color: var(--accent);
+}
+
+/* Label "COR" (renomear o label existente) */
+.auth-theme-label {
+  cursor: default;
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Preview do card do tema Corporate no painel de configurações */
+.vtp-corporate {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+.vtp-corporate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(99,102,241,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.vtp-corporate::after {
+  content: '';
+  position: absolute;
+  bottom: 6px; left: 8px; right: 8px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
 }

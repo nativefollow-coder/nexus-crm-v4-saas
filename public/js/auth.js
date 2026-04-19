@@ -2,6 +2,10 @@
  * NEXUS CRM v4 — auth.js
  * Handles all authentication flows: sign-up, sign-in, sign-out.
  * Manages the auth screen ↔ dashboard SPA transition.
+ *
+ * V5 additions:
+ *  - sendPasswordReset()  → Ideia 7: recuperação de senha
+ *  - closeForgotModal()   → fecha o modal de recuperação
  */
 
 import { supabase as sb } from './supabase-client.js';
@@ -125,6 +129,61 @@ export async function signOut() {
   window.location.href = '/';
 }
 
+// ── Password Reset (IDEIA 7) ─────────────────────────────────────
+/**
+ * Envia o email de recuperação de senha via Supabase.
+ * Lê o email do campo #forgot-email dentro do modal de recuperação.
+ */
+export async function sendPasswordReset() {
+  const emailInput  = document.getElementById('forgot-email');
+  const feedback    = document.getElementById('forgot-feedback');
+  const submitBtn   = document.getElementById('forgot-submit');
+  const email       = emailInput?.value.trim();
+
+  if (!email) {
+    setForgotFeedback('Informe seu email.', 'error');
+    return;
+  }
+
+  // Desabilita botão durante a requisição
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+  }
+
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    // Redireciona o usuário para a página de redefinição após clicar no link
+    redirectTo: `${window.location.origin}/`
+  });
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'ENVIAR LINK DE RECUPERAÇÃO';
+  }
+
+  if (error) {
+    setForgotFeedback(translateError(error.message), 'error');
+  } else {
+    setForgotFeedback('✓ Link enviado! Verifique sua caixa de entrada.', 'success');
+    if (emailInput) emailInput.value = '';
+    // Fecha o modal automaticamente após 3 segundos
+    setTimeout(() => {
+      closeForgotModal();
+    }, 3000);
+  }
+}
+
+/** Fecha o modal de recuperação de senha */
+export function closeForgotModal() {
+  const overlay = document.getElementById('forgot-overlay');
+  if (overlay) overlay.classList.remove('open');
+  // Limpa o feedback ao fechar
+  const feedback = document.getElementById('forgot-feedback');
+  if (feedback) feedback.textContent = '';
+  const emailInput = document.getElementById('forgot-email');
+  if (emailInput) emailInput.value = '';
+}
+
 // ── Helpers ─────────────────────────────────────────────────────
 function setAuthError(msg, type = 'error') {
   authError.textContent = msg;
@@ -132,6 +191,18 @@ function setAuthError(msg, type = 'error') {
 }
 function clearAuthError() {
   if (authError) authError.textContent = '';
+}
+
+/**
+ * Exibe mensagem de feedback dentro do modal de recuperação de senha.
+ * @param {string} msg
+ * @param {'error'|'success'} type
+ */
+function setForgotFeedback(msg, type = 'error') {
+  const el = document.getElementById('forgot-feedback');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = type === 'success' ? 'var(--success, #10b981)' : 'var(--danger, #ef4444)';
 }
 
 function setLoading(btn, on) {
@@ -153,6 +224,7 @@ function translateError(msg) {
   if (msg.includes('User already registered'))    return 'Este email já está cadastrado.';
   if (msg.includes('Password should be'))         return 'Senha muito fraca. Use no mínimo 8 caracteres.';
   if (msg.includes('rate limit'))                 return 'Muitas tentativas. Aguarde alguns minutos.';
+  if (msg.includes('For security purposes'))      return 'Por segurança, aguarde antes de tentar novamente.';
   return msg;
 }
 
@@ -251,3 +323,7 @@ async function playWarpEffect() {
     requestAnimationFrame(frame);
   });
 }
+
+// ── Global exposure (needed for inline onclick in HTML) ──────────
+window.sendPasswordReset = sendPasswordReset;
+window.closeForgotModal  = closeForgotModal;

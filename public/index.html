@@ -79,6 +79,16 @@
         <input type="password" id="login-password" class="auth-input" placeholder="••••••••" autocomplete="current-password">
       </div>
       <button id="login-submit" class="auth-submit">ENTRAR NO MULTIVERSO</button>
+
+      <!-- IDEIA 7: Link "Esqueceu a senha?" -->
+      <div style="text-align:center;margin-top:10px">
+        <button id="forgot-password-link"
+          style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;font-family:inherit;transition:color .2s;padding:4px"
+          onmouseenter="this.style.color='var(--accent-text)'"
+          onmouseleave="this.style.color='var(--text-dim)'">
+          Esqueceu a senha?
+        </button>
+      </div>
     </div>
 
     <!-- SIGNUP -->
@@ -101,18 +111,86 @@
     <!-- Error feedback -->
     <div id="auth-error" class="auth-error"></div>
 
-    <!-- Theme picker on auth screen -->
+    <!-- IDEIA 1: Área de COR + TEMA separados na tela de login -->
     <div class="auth-theme-row">
-      <span class="auth-theme-label">TEMA</span>
-      <div id="theme-swatches" style="display:flex;gap:6px">
-        <div class="theme-swatch active" data-t=""       style="background:#7c3aed" title="Nebula"></div>
-        <div class="theme-swatch"        data-t="blue"   style="background:#2563eb" title="Azul"></div>
-        <div class="theme-swatch"        data-t="green"  style="background:#059669" title="Verde"></div>
-        <div class="theme-swatch"        data-t="red"    style="background:#dc2626" title="Vermelho"></div>
-        <div class="theme-swatch"        data-t="orange" style="background:#ea580c" title="Laranja"></div>
-        <div class="theme-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8" title="Claro"></div>
+
+      <!-- Grupo COR (swatches de cor do sistema) -->
+      <div class="auth-color-group">
+        <span class="auth-theme-label">COR</span>
+        <div id="theme-swatches" style="display:flex;gap:6px">
+          <div class="theme-swatch active" data-t=""       style="background:#7c3aed" title="Nebula"></div>
+          <div class="theme-swatch"        data-t="blue"   style="background:#2563eb" title="Azul"></div>
+          <div class="theme-swatch"        data-t="green"  style="background:#059669" title="Verde"></div>
+          <div class="theme-swatch"        data-t="red"    style="background:#dc2626" title="Vermelho"></div>
+          <div class="theme-swatch"        data-t="orange" style="background:#ea580c" title="Laranja"></div>
+          <div class="theme-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8" title="Claro"></div>
+        </div>
       </div>
+
+      <!-- Grupo TEMA (tema de login: Galáxia / Profissional) -->
+      <div class="auth-login-theme-group" id="auth-login-theme-group">
+        <button class="auth-login-theme-label" id="auth-login-theme-btn" aria-expanded="false" aria-haspopup="true">
+          TEMA <span class="ltt-arrow">▾</span>
+        </button>
+        <div class="auth-login-theme-dropdown" role="listbox" aria-label="Tema da tela de login">
+          <div class="ltt-option active" data-ltt="galaxy" role="option">🌌 Galáxia</div>
+          <div class="ltt-option"        data-ltt="professional" role="option">💼 Profissional</div>
+        </div>
+      </div>
+
     </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     IDEIA 7: MODAL "ESQUECEU A SENHA?"
+============================================================ -->
+<div id="forgot-overlay" class="modal-overlay" onclick="closeForgotModal()">
+  <div id="forgot-modal" onclick="event.stopPropagation()" style="
+    background: var(--glass-bg-2, rgba(15,10,35,0.97));
+    border: 1px solid var(--glass-border-2, rgba(255,255,255,0.12));
+    border-radius: 16px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 360px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    position: relative;
+  ">
+    <button onclick="closeForgotModal()" style="
+      position:absolute;top:14px;right:14px;
+      background:none;border:none;cursor:pointer;
+      color:var(--text-dim);font-size:16px;line-height:1;padding:4px 6px;border-radius:6px;
+      transition:color .2s;
+    " onmouseenter="this.style.color='var(--text-bright)'" onmouseleave="this.style.color='var(--text-dim)'">✕</button>
+
+    <div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--text-bright);margin-bottom:6px">
+      RECUPERAR SENHA
+    </div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:20px;line-height:1.6">
+      Informe seu email e enviaremos um link para você criar uma nova senha.
+    </div>
+
+    <div class="auth-field">
+      <label style="font-size:10px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase">Email</label>
+      <input type="email" id="forgot-email" class="auth-input" placeholder="nave@nexus.io" autocomplete="email" style="margin-top:6px">
+    </div>
+
+    <div id="forgot-feedback" style="font-size:11px;min-height:18px;margin-bottom:4px"></div>
+
+    <button id="forgot-submit" onclick="sendPasswordReset()"
+      style="
+        width:100%;padding:12px;margin-top:4px;
+        background:linear-gradient(135deg,var(--accent),var(--accent-2));
+        border:none;border-radius:10px;
+        color:#fff;font-family:'Orbitron',monospace;font-size:10px;
+        font-weight:700;letter-spacing:2px;cursor:pointer;
+        transition:opacity .2s;
+      "
+      onmouseenter="this.style.opacity='.88'" onmouseleave="this.style.opacity='1'">
+      ENVIAR LINK DE RECUPERAÇÃO
+    </button>
   </div>
 </div>
 
@@ -129,17 +207,8 @@
       <div id="logo-badge">V4 · CONSTELLATION</div>
     </div>
 
-    <div id="theme-section">
-      <div id="theme-label">Cor do Sistema</div>
-      <div id="theme-swatches-sidebar" style="display:flex;gap:7px;flex-wrap:wrap">
-        <div class="theme-swatch active" data-t=""       style="background:#7c3aed"></div>
-        <div class="theme-swatch"        data-t="blue"   style="background:#2563eb"></div>
-        <div class="theme-swatch"        data-t="green"  style="background:#059669"></div>
-        <div class="theme-swatch"        data-t="red"    style="background:#dc2626"></div>
-        <div class="theme-swatch"        data-t="orange" style="background:#ea580c"></div>
-        <div class="theme-swatch"        data-t="white"  style="background:#e2e8f0;border:1px solid #94a3b8"></div>
-      </div>
-    </div>
+    <!-- IDEIA 3: #theme-section removido da sidebar.
+         A seleção de cores permanece funcional apenas no painel de configurações. -->
 
     <div id="lists-section">
       <div id="lists-heading">Dimensões</div>
@@ -358,6 +427,8 @@
         <div class="vt-grid">
           <div class="vt-card active" data-vt="galaxy"       onclick="applyVisualTheme('galaxy',this)"><div class="vt-preview vtp-galaxy"></div><div class="vt-name">Galáxia</div><div class="vt-desc">Nebulas, estrelas e buraco negro.</div></div>
           <div class="vt-card"        data-vt="professional" onclick="applyVisualTheme('professional',this)"><div class="vt-preview vtp-professional"></div><div class="vt-name">Profissional</div><div class="vt-desc">Grid limpo. Foco em produtividade.</div></div>
+          <!-- IDEIA 2: Card do tema Corporate -->
+          <div class="vt-card"        data-vt="corporate"    onclick="applyVisualTheme('corporate',this)"><div class="vt-preview vtp-corporate"></div><div class="vt-name">Corporate</div><div class="vt-desc">Interface clara e minimalista.</div></div>
           <div class="vt-card"        data-vt="ocean"        onclick="applyVisualTheme('ocean',this)"><div class="vt-preview vtp-ocean"></div><div class="vt-name">Oceano</div><div class="vt-desc">Ondas suaves e transparência fluida.</div></div>
           <div class="vt-card locked" data-vt="neon"         onclick="applyVisualTheme('neon',this)"><div class="vt-preview vtp-neon"></div><div class="vt-name">Neon Premium</div><div class="vt-desc">Grid técnico e glow high-end.</div></div>
           <div class="vt-card locked" data-vt="abstract"     onclick="applyVisualTheme('abstract',this)" style="grid-column:1/-1"><div class="vt-preview vtp-abstract" style="height:50px"></div><div class="vt-name">Abstract Motion</div><div class="vt-desc">Formas dinâmicas que reagem às cores do sistema.</div></div>
@@ -431,7 +502,7 @@
         <div class="s-section-title">Plano Atual</div>
         <div id="settings-plan" class="settings-plan-badge free">FREE</div>
         <p style="font-size:11px;color:var(--text-dim);line-height:1.6;margin-bottom:16px">
-          Usuários Free têm acesso ao tema Galáxia e Profissional.<br>
+          Usuários Free têm acesso ao tema Galáxia, Profissional e Corporate.<br>
           Upgrade para Pro e desbloqueie Oceano, Neon e Abstract.
         </p>
         <button onclick="openPremiumModal()"
