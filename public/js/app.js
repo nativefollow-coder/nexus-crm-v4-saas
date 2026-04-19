@@ -6,6 +6,7 @@
  *  - Supabase CRUD with optimistic UI
  *  - Settings panel + theme persistence
  *  - Premium theme gating
+ *  - Stripe checkout integration (upgrade to PRO)
  *  - Offline support via pending-queue
  *  - Toast notification system
  *  - Service Worker registration
@@ -24,6 +25,9 @@ const STATUS_MAP      = { new:'Novo', progress:'Em Progresso', waiting:'Aguardan
 const STATUS_CLS      = { new:'s-new', progress:'s-progress', waiting:'s-waiting', done:'s-done' };
 const PRIO_LBL        = { low:'Baixa', mid:'Média', high:'Alta' };
 const PRIO_CLS        = { low:'tag-prio-low', mid:'tag-prio-mid', high:'tag-prio-high' };
+
+// ⚠️ IMPORTANTE: Substitua pelo seu Price ID de teste do Stripe
+const STRIPE_PRICE_ID = 'price_1234567890abcdef';  // ← COLOQUE AQUI SEU PRICE ID
 
 // ── Application State ────────────────────────────────────────────
 let currentUser = null;      // Supabase auth user
@@ -48,6 +52,7 @@ let isOnline      = navigator.onLine;
   bindAuthUI();
   bindThemeSwatches();
   setupLoginThemeToggle();
+  setupUpgradeButton();   // ← NOVO: configura botão de upgrade
 
   // Init stars canvas
   initStarsCanvas();
@@ -543,6 +548,75 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// ─────────────────────────────────────────────────────────────────
+// 🆕 STRIPE CHECKOUT INTEGRATION
+// ─────────────────────────────────────────────────────────────────
+
+/**
+ * Configura o botão de upgrade para acionar o checkout do Stripe.
+ * Procura por elementos com data-action="upgrade" ou id="premium-upgrade-btn".
+ */
+function setupUpgradeButton() {
+  const upgradeBtn = document.querySelector('[data-action="upgrade"]') || 
+                     document.getElementById('premium-upgrade-btn');
+
+  if (upgradeBtn) {
+    upgradeBtn.addEventListener('click', upgradeToPro);
+  }
+}
+
+/**
+ * Função principal que inicia o fluxo de upgrade.
+ * Chama o backend para criar uma sessão de checkout do Stripe e redireciona.
+ */
+async function upgradeToPro(e) {
+  const btn = e.currentTarget;
+  const originalText = btn.textContent;
+
+  // Verifica se usuário está logado
+  if (!currentUser || !userProfile) {
+    showToast('🔒', 'Login necessário', 'Faça login para assinar o PRO.', 'error');
+    return;
+  }
+
+  // Impede múltiplos cliques
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Redirecionando...';
+
+  try {
+    const successUrl = `${window.location.origin}/app?upgrade=success`;
+    const cancelUrl  = `${window.location.origin}/app?upgrade=cancel`;
+
+    const response = await fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        priceId: STRIPE_PRICE_ID,
+        successUrl,
+        cancelUrl,
+        userId: currentUser.id
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      throw new Error(data.error || 'URL de checkout não retornada.');
+    }
+  } catch (error) {
+    console.error('Erro no upgrade:', error);
+    showToast('❌', 'Falha no upgrade', error.message || 'Tente novamente mais tarde.', 'error');
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+
+// (Opcional) Expor globalmente para uso inline no HTML
+window.upgradeToPro = upgradeToPro;
+
 // ── Settings Panel ────────────────────────────────────────────────
 function openSettings() {
   document.getElementById('settings-panel').classList.add('open');
@@ -900,10 +974,11 @@ window.togglePref      = togglePref;
 window.toggleBlackHole = toggleBlackHole;
 window.toggleStars     = toggleStars;
 window.resetSettings   = resetSettings;
-window.openPremiumModal = openPremiumModal;   // ← ADICIONADO
+window.openPremiumModal = openPremiumModal;
 window.closePremiumModal = closePremiumModal;
 window.createList      = createList;
 window.signOut         = signOut;
+window.upgradeToPro    = upgradeToPro;   // ← exposta globalmente
 
 // ── Event Listeners ───────────────────────────────────────────────
 document.getElementById('add-list-btn')?.addEventListener('click', (e) => {
